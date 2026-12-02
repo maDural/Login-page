@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mthetheleli Ndlovu | Member Entry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --desk:#061621; --desk-mid:#0E3B4C;
+  --card-front:#E4F5F1; --card-back:#FFF3DC; --ghost:#BFE3DC;
+  --ink:#08222B; --ink-2:#35606A; --ink-3:#7FA3AA;
+  --accent:#0B7F86; --accent-h:#08222B;
+  --amber:#D9831F; --amber-h:#B56A14; --amber-l:#F2B35A;
+  --border:rgba(8,34,43,.16); --input-bg:#F4FCFA;
+  --error:#C03A3A; --success:#1E7A4C; --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background-color:var(--desk);
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% 20%,var(--desk-mid),transparent 65%),
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:auto,44px 44px,44px 44px;
+  display:grid;place-items:center;min-height:100dvh;padding:24px 16px;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.stage{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.deck{position:relative;width:100%;min-height:720px}
+.ghost{position:absolute;inset:0;border-radius:16px;background:var(--ghost);border:1px solid rgba(11,127,134,.3);
+  transform:translate(18px,14px) scale(.948) rotate(2.1deg);pointer-events:none;z-index:1}
+
+/* cards */
+.card{position:absolute;inset:0;border-radius:16px;padding:26px 30px 24px;border:1px solid var(--border);
+  overflow:hidden;transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
+.card--signin{background:var(--card-front)}
+.card--signup{background:var(--card-back);--input-bg:#FFFAF0;--accent:var(--amber);--accent-h:var(--amber-h)}
+.card[data-pos=front]{z-index:3;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 24px 44px -18px rgba(0,8,14,.7)}
+.card[data-pos=back]{z-index:2;transform:translate(10px,8px) scale(.974) rotate(1.2deg);box-shadow:0 10px 24px -14px rgba(0,8,14,.5)}
+.card.leaving{animation:arc .56s var(--ease) forwards}
+@keyframes arc{
+  0%{transform:none}
+  45%{transform:translate(185px,-14px) rotate(15deg)}
+  100%{transform:translate(10px,8px) scale(.974) rotate(1.2deg)}
+}
+.edge{position:absolute;top:0;left:0;right:0;height:4px;z-index:4}
+.card--signin .edge{background:linear-gradient(90deg,#0B7F86,#27B5A8,#7BE0C8)}
+.card--signup .edge{background:linear-gradient(90deg,#D9831F,#F2B35A,#FFD99A)}
+.veil{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:16px;z-index:3;
+  background:rgba(191,227,220,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+.card--signup .veil{background:rgba(242,215,164,.45)}
+.card[data-pos=back] .veil,.card.leaving .veil{opacity:1}
+.card[data-pos=back] .veil{pointer-events:auto;cursor:pointer}
+.veil:focus-visible{outline:2px solid var(--amber-l);outline-offset:-3px}
+.card-main{position:relative;z-index:2;transition:opacity .3s}
+.card[data-pos=back] .card-main,.card.leaving .card-main{opacity:.44}
+
+/* header and profile chip */
+.card-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:.7rem}
+.stamp{padding:3px 8px;border-radius:5px;border:1px solid var(--border);font-size:.65rem;font-weight:700;color:var(--ink-2)}
+.who{display:flex;align-items:center;gap:11px;padding:10px 12px;margin-bottom:16px;border-radius:11px;background:rgba(255,255,255,.55);border:1px solid var(--border)}
+.avatar{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.85rem;background:linear-gradient(135deg,#0B7F86,#D9831F)}
+.who strong{display:block;font-size:.84rem;line-height:1.25}
+.who small{display:block;font-size:.72rem;line-height:1.35;color:var(--ink-2)}
+h1{margin:0 0 5px;font-family:'Space Grotesk',sans-serif;font-size:1.75rem;font-weight:700;line-height:1.12;letter-spacing:-.02em}
+.subtitle{margin:0 0 16px;font-size:.86rem;line-height:1.5;color:var(--ink-2)}
+
+/* form */
+.auth-form{display:flex;flex-direction:column;gap:8px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field-row{display:flex;align-items:center;justify-content:space-between}
+label{font-size:.78rem;font-weight:600}
+.input-wrap{position:relative;display:flex;align-items:center}
+input[type=text],input[type=email],input[type=password]{
+  width:100%;height:43px;padding:0 13px;font:500 .9375rem 'DM Sans',sans-serif;color:var(--ink);
+  background:var(--input-bg);border:1.5px solid rgba(8,34,43,.2);border-radius:9px;outline:none;caret-color:var(--accent);
+  transition:border-color .14s,box-shadow .14s,background .14s}
+input.has-toggle{padding-right:58px}
+input::placeholder{color:var(--ink-3);font-weight:400}
+input:hover{border-color:rgba(8,34,43,.38)}
+input:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+input[aria-invalid=true]{border-color:var(--error);background:#fff6f5}
+.field-error{margin:0;font-size:.73rem;font-weight:500;color:var(--error)}
+.field-error:empty{display:none}
+.form-status{margin:2px 0 0;font-size:.78rem;font-weight:500;text-align:center;color:var(--ink-2)}
+.form-status:empty{display:none}
+.is-error{color:var(--error)}.is-success{color:var(--success)}
+.toggle-pw{position:absolute;right:6px;height:32px;padding:0 9px;border:0;border-radius:7px;background:transparent;color:var(--ink-2);font:600 .72rem 'DM Sans',sans-serif;cursor:pointer}
+.toggle-pw:hover{background:rgba(8,34,43,.07);color:var(--ink)}
+.check-label{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:500;color:var(--ink-2);cursor:pointer}
+.check-label input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.btn-primary{margin-top:4px;width:100%;height:46px;border:0;border-radius:9px;background:var(--accent);color:#fff;
+  font:600 .9375rem 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 6px 16px -4px color-mix(in srgb,var(--accent) 60%,transparent);
+  transition:background .14s,transform .14s var(--ease),opacity .14s}
+.btn-primary:hover:not(:disabled){background:var(--accent-h);transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.7;cursor:wait}
+.btn-primary:focus-visible,.btn-oauth:focus-visible,.text-link:focus-visible,.folio-pill:focus-visible,.toggle-pw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.oauth-divider{display:flex;align-items:center;gap:10px;margin:10px 0 6px;font-size:.72rem;font-weight:600;color:var(--ink-3)}
+.oauth-divider::before,.oauth-divider::after{content:"";flex:1;height:1px;background:var(--border)}
+.oauth-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn-oauth{height:40px;border-radius:9px;border:1.5px solid var(--border);background:rgba(255,255,255,.6);color:var(--ink);font:600 .8rem 'DM Sans',sans-serif;cursor:pointer;transition:background .14s,transform .12s}
+.btn-oauth:hover{background:#fff;transform:translateY(-1px)}
+.text-link{background:none;border:0;padding:2px 4px;margin:-2px -4px;border-radius:5px;font:600 .8rem 'DM Sans',sans-serif;color:var(--accent);cursor:pointer}
+.text-link:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.card-prompt{margin:10px 0 0;display:flex;justify-content:center;align-items:center;gap:6px;font-size:.8rem;color:var(--ink-2)}
+
+.btn-oauth{display:flex;align-items:center;justify-content:center;gap:8px}.btn-oauth svg{flex:none}
+/* nav and footer */
+.deck-folio{display:inline-flex;align-items:center;gap:5px;padding:5px;border-radius:999px;background:rgba(8,40,52,.75);border:1px solid rgba(123,224,200,.25)}
+.folio-pill{padding:7px 16px;border:0;border-radius:999px;background:transparent;color:rgba(191,227,220,.65);font:600 .78rem 'DM Sans',sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.folio-pill:hover:not(.is-active){color:#fff}
+.folio-pill.is-active{background:var(--accent);color:#fff}
+.folio-pill.is-active[data-switch=signup]{background:var(--amber)}
+.foot{margin:0;font-size:.74rem;color:rgba(191,227,220,.6);text-align:center}
+
+@media(max-width:480px){body{align-content:start;padding:16px 12px 28px}.card{padding:22px 20px 20px}h1{font-size:1.55rem}}
+@media(prefers-reduced-motion:reduce){.card,.card-main,.btn-primary{transition-duration:.01ms!important}.card.leaving{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-google" viewBox="0 0 24 24">
+    <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/>
+    <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.4 7.3 24 12 24z"/>
+    <path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3V6.6H1.3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l4-3.1z"/>
+    <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.3 2.6 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+  </symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+    <path fill="#fff" d="M13.4 24v-8.6h2.9l.5-3.4h-3.4V9.8c0-1 .3-1.7 1.7-1.7h1.8V5.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.5V12H7v3.4h3V24z"/>
+  </symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24">
+    <rect width="24" height="24" rx="5" fill="#0A66C2"/>
+    <circle cx="6.9" cy="6.9" r="2" fill="#fff"/>
+    <rect x="5.2" y="9.6" width="3.4" height="9.2" fill="#fff"/>
+    <path fill="#fff" d="M10.4 9.6h3.3V11c.5-.9 1.7-1.7 3.2-1.7 3.4 0 4 2.2 4 5.1v4.4h-3.4v-3.9c0-.9 0-2.1-1.3-2.1s-1.5 1-1.5 2v4h-3.3z"/>
+  </symbol>
+</svg>
+<main class="stage">
+  <div class="deck" id="deck" aria-label="Authentication card deck">
+    <div class="ghost" aria-hidden="true"></div>
+
+    <!-- SIGN IN -->
+    <section class="card card--signin" id="signinCard" data-pos="front" aria-label="Sign In">
+      <div class="edge" aria-hidden="true"></div>
+      <button type="button" class="veil" data-activate="signin" aria-label="Switch to Sign In" disabled tabindex="-1" aria-hidden="true"></button>
+      <div class="card-main">
+        <header class="card-header">
+          <div class="brand"><span class="brand-mark" aria-hidden="true">MN</span>M.S. Ndlovu</div>
+          <span class="stamp" aria-hidden="true">IoT @ DUT</span>
+        </header>
+        <div class="who">
+          <span class="avatar" aria-hidden="true">MN</span>
+          <div>
+            <strong>Mthetheleli Siduduzo Ndlovu</strong>
+            <small>Final-year BICT, Internet of Things<br>Durban University of Technology, Durban</small>
+          </div>
+        </div>
+        <h1>Welcome back.</h1>
+        <p class="subtitle">Sign in to pick up where you left off.</p>
+
+        <form class="auth-form" id="signinForm" novalidate>
+          <div class="field">
+            <label for="si-email">Email address</label>
+            <div class="input-wrap"><input id="si-email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="si-email-error" /></div>
+            <p class="field-error" id="si-email-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <div class="field-row"><label for="si-password">Password</label><button type="button" class="text-link" id="forgotBtn">Forgot password?</button></div>
+            <div class="input-wrap">
+              <input id="si-password" type="password" class="has-toggle" autocomplete="current-password" placeholder="Enter your password" required aria-describedby="si-password-error" />
+              <button type="button" class="toggle-pw" data-target="si-password" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <p class="field-error" id="si-password-error" aria-live="polite"></p>
+          </div>
+          <label class="check-label"><input type="checkbox" checked /> Remember me</label>
+          <button type="submit" class="btn-primary"><span class="btn-label">Sign in</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <div class="oauth-divider">or continue with</div>
+          <div class="oauth-row"><button type="button" class="btn-oauth"><svg width="16" height="16" aria-hidden="true"><use href="#i-google"/></svg>Google</button><button type="button" class="btn-oauth"><svg width="16" height="16" aria-hidden="true"><use href="#i-github"/></svg>GitHub</button><button type="button" class="btn-oauth"><svg width="16" height="16" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</button><button type="button" class="btn-oauth"><svg width="16" height="16" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</button></div>
+          <p class="card-prompt">New here? <button type="button" class="text-link" data-switch="signup">Create account</button></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- SIGN UP -->
+    <section class="card card--signup" id="signupCard" data-pos="back" aria-label="Create Account">
+      <div class="edge" aria-hidden="true"></div>
+      <button type="button" class="veil" data-activate="signup" aria-label="Switch to Create Account"></button>
+      <div class="card-main" inert>
+        <header class="card-header">
+          <div class="brand"><span class="brand-mark" aria-hidden="true">MN</span>M.S. Ndlovu</div>
+          <span class="stamp" aria-hidden="true">Durban, ZA</span>
+        </header>
+        <div class="who">
+          <span class="avatar" aria-hidden="true">MN</span>
+          <div>
+            <strong>Mthetheleli Siduduzo Ndlovu</strong>
+            <small>Final-year BICT, Internet of Things<br>Durban University of Technology, Durban</small>
+          </div>
+        </div>
+        <h1>Let's get you set up.</h1>
+        <p class="subtitle">Create your account in under a minute.</p>
+
+        <form class="auth-form" id="signupForm" novalidate>
+          <div class="field">
+            <label for="su-name">Full name</label>
+            <div class="input-wrap"><input id="su-name" type="text" autocomplete="name" placeholder="Mthetheleli Siduduzo Ndlovu" required aria-describedby="su-name-error" /></div>
+            <p class="field-error" id="su-name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="su-email">Email address</label>
+            <div class="input-wrap"><input id="su-email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="su-email-error" /></div>
+            <p class="field-error" id="su-email-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="su-password">Password</label>
+            <div class="input-wrap">
+              <input id="su-password" type="password" class="has-toggle" autocomplete="new-password" placeholder="At least 8 characters" required aria-describedby="su-password-error" />
+              <button type="button" class="toggle-pw" data-target="su-password" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <p class="field-error" id="su-password-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="su-confirm">Confirm password</label>
+            <div class="input-wrap">
+              <input id="su-confirm" type="password" class="has-toggle" autocomplete="new-password" placeholder="Re-enter your password" required aria-describedby="su-confirm-error" />
+              <button type="button" class="toggle-pw" data-target="su-confirm" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <p class="field-error" id="su-confirm-error" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn-primary"><span class="btn-label">Create account</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <div class="oauth-divider">or sign up with</div>
+          <div class="oauth-row"><button type="button" class="btn-oauth"><svg width="16" height="16" aria-hidden="true"><use href="#i-google"/></svg>Google</button><button type="button" class="btn-oauth"><svg width="16" height="16" aria-hidden="true"><use href="#i-github"/></svg>GitHub</button><button type="button" class="btn-oauth"><svg width="16" height="16" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</button><button type="button" class="btn-oauth"><svg width="16" height="16" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</button></div>
+          <p class="card-prompt">Already have an account? <button type="button" class="text-link" data-switch="signin">Sign in</button></p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <nav class="deck-folio" aria-label="Card navigation">
+    <button type="button" class="folio-pill is-active" data-switch="signin" aria-pressed="true">Sign In</button>
+    <button type="button" class="folio-pill" data-switch="signup" aria-pressed="false">Create Account</button>
+  </nav>
+  <p class="foot">&copy; 2026 Mthetheleli Siduduzo Ndlovu, Durban, South Africa</p>
+</main>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const deck = $('#deck'), cards = { signin: $('#signinCard'), signup: $('#signupCard') };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let mode = 'signin', busy = false;
+
+  const sync = () => { deck.style.minHeight = Math.max(720, ...$$('.card-main').map(m => m.offsetHeight + 60)) + 'px'; };
+
+  function apply() {
+    for (const k in cards) {
+      const c = cards[k], front = k === mode, v = c.querySelector('.veil');
+      c.dataset.pos = front ? 'front' : 'back';
+      c.style.zIndex = front ? 3 : 2;
+      c.querySelector('.card-main').inert = !front;
+      v.disabled = front; v.tabIndex = front ? -1 : 0;
+      front ? v.setAttribute('aria-hidden', 'true') : v.removeAttribute('aria-hidden');
+    }
+    $$('.folio-pill').forEach(p => {
+      const a = p.dataset.switch === mode;
+      p.classList.toggle('is-active', a); p.setAttribute('aria-pressed', a);
+    });
+  }
+
+  function shuffle(next) {
+    if (busy || next === mode) return;
+    const out = cards[mode], inn = cards[next];
+    const land = () => { mode = next; apply(); busy = false; inn.querySelector('input').focus({ preventScroll: true }); };
+    if (reduced.matches) { busy = true; return land(); }
+    busy = true;
+    out.classList.add('leaving');
+    inn.dataset.pos = 'front';
+    setTimeout(() => { out.style.zIndex = 2; inn.style.zIndex = 3; }, 280);
+    setTimeout(() => { out.classList.remove('leaving'); land(); }, 560);
+  }
+
+  $$('[data-switch]').forEach(b => b.addEventListener('click', () => shuffle(b.dataset.switch)));
+  $$('.veil').forEach(v => v.addEventListener('click', () => shuffle(v.dataset.activate)));
+
+  $$('.toggle-pw').forEach(btn => btn.addEventListener('click', () => {
+    const inp = document.getElementById(btn.dataset.target), show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    btn.textContent = show ? 'Hide' : 'Show';
+    btn.setAttribute('aria-pressed', show);
+    btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  }));
+
+  /* validation */
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const emailRule = v => !v.trim() ? 'Please enter your email address.' : !emailRe.test(v.trim()) ? 'Please enter a valid email address.' : '';
+  const rules = {
+    'si-email': emailRule, 'su-email': emailRule,
+    'si-password': v => v ? '' : 'Please enter your password.',
+    'su-name': v => v.trim() ? '' : 'Please enter your full name.',
+    'su-password': v => !v ? 'Please create a password.' : v.length < 8 ? 'Password must be at least 8 characters.' : '',
+    'su-confirm': v => !v ? 'Please confirm your password.' : v !== $('#su-password').value ? 'Passwords do not match.' : ''
+  };
+  const setErr = (i, m) => {
+    const el = document.getElementById(i.getAttribute('aria-describedby'));
+    m ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid');
+    if (el) el.textContent = m;
+  };
+
+  $$('.auth-form').forEach(form => {
+    const status = form.querySelector('.form-status'), btn = form.querySelector('.btn-primary');
+    const label = btn.querySelector('.btn-label'), orig = label.textContent, isIn = form.id === 'signinForm';
+    const inputs = $$('#' + form.id + ' input[type=text], #' + form.id + ' input[type=email], #' + form.id + ' input[type=password]');
+
+    inputs.forEach(i => i.addEventListener('input', () => { setErr(i, ''); status.textContent = ''; sync(); }));
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let first = null;
+      inputs.forEach(i => { const m = rules[i.id](i.value); setErr(i, m); if (m && !first) first = i; });
+      sync();
+      if (first) return first.focus();
+      btn.disabled = true; label.textContent = isIn ? 'Signing in…' : 'Creating account…';
+      setTimeout(() => {
+        status.className = 'form-status is-success';
+        status.textContent = isIn ? `Signed in as ${inputs[0].value.trim()}.` : `Welcome, ${inputs[0].value.trim().split(' ')[0]}. Your account is ready.`;
+        btn.disabled = false; label.textContent = orig; sync();
+      }, 500);
+    });
+  });
+
+  $('#forgotBtn').addEventListener('click', () => {
+    const inp = $('#si-email'), status = $('#signinForm .form-status'), email = inp.value.trim();
+    const ok = emailRe.test(email);
+    status.className = 'form-status ' + (ok ? 'is-success' : 'is-error');
+    status.textContent = ok ? `Password reset instructions sent to ${email}.` : 'Enter your email address above to receive reset instructions.';
+    if (!ok) inp.focus();
+    sync();
+  });
+
+  addEventListener('resize', sync);
+  sync(); apply();
+})();
+</script>
+</body>
+</html>
